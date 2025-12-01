@@ -1,0 +1,28 @@
+@using EspacioPresupuestos
+@model Presupuestos
+
+@{
+    ViewData["Title"] = "Presupuesto sin productos";
+}
+
+<div class="container mt-5">
+    <div class="card text-center border-warning">
+        <div class="card-header bg-warning text-dark">
+            Presupuesto de: <strong>@Model.NombreDestinatario</strong> (ID: @Model.IdPresupuesto)
+        </div>
+        <div class="card-body">
+            <h5 class="card-title">No hay productos cargados</h5>
+            <p class="card-text">
+                Este presupuesto existe, pero todavía no tiene ítems.
+            </p>
+            
+            <a asp-action="AgregarProducto" asp-route-id="@Model.IdPresupuesto" class="btn btn-success">
+                + Agregar Primer Producto
+            </a>
+
+            <hr />
+            
+            <a asp-action="Index" class="btn btn-secondary">Volver al Listado</a>
+        </div>
+    </div>
+</div>

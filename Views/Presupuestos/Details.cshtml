@@ -1,0 +1,61 @@
+@using EspacioPresupuestos
+@model Presupuestos
+
+@{
+    ViewData["Title"] = "Detalle del Presupuesto";
+    decimal totalGeneral = 0;
+}
+
+<div class="container">
+    <h2>Detalle del Presupuesto N° @Model.IdPresupuesto</h2>
+    <hr />
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title">Cliente: @Model.NombreDestinatario</h5>
+            <p class="card-text">
+                <strong>Fecha de Creación:</strong> @Model.FechaCreacion.ToString("dd/MM/yyyy")
+            </p>
+        </div>
+    </div>
+
+    <h4>Productos del Presupuesto</h4>
+    <div class="mb-3">
+        <a asp-action="AgregarProducto" asp-route-id="@Model.IdPresupuesto" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> + Agregar Producto
+        </a>
+    </div>
+    <table class="table table-bordered">
+        <thead class="table-light">
+            <tr>
+                <th>Producto</th>
+                <th>Precio Unitario</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Detalle)
+            {
+                var subtotal = item.Producto.Precio * item.cantidad;
+                totalGeneral += subtotal; // Vamos sumando para el total final
+                                          <tr>
+                                              <td>@item.Producto.Descripcion</td>
+                                              <td>$ @item.Producto.Precio</td>
+                                              <td>@item.cantidad</td>
+                                              <td>$ @subtotal</td>
+                                          </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3" class="text-end"><strong>TOTAL:</strong></td>
+                <td><strong>$ @totalGeneral</strong></td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="mt-3">
+        <a asp-action="Index" class="btn btn-secondary">Volver al Listado</a>
+    </div>
+</div>

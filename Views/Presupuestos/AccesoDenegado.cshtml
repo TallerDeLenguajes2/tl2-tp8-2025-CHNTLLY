@@ -1,0 +1,18 @@
+@{
+    ViewData["Title"] = "Acceso Denegado";
+}
+
+<div class="container text-center mt-5">
+    <h1 class="text-danger">🚫 Acceso Denegado (Error 403)</h1>
+    <hr />
+    <div class="alert alert-warning">
+        <h4>Lo sentimos.</h4>
+        <p>No tenés permisos suficientes para realizar esta acción.</p>
+        <p>Esta funcionalidad requiere un nivel de acceso superior.</p>
+    </div>
+    
+    <div class="mt-4">
+        <a asp-action="Index" class="btn btn-primary">Volver al Listado</a>
+        <a asp-controller="Login" asp-action="Logout" class="btn btn-secondary">Cerrar Sesión</a>
+    </div>
+</div>

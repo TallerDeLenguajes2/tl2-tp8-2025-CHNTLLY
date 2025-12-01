@@ -1,0 +1,28 @@
+@using EspacioProductos
+@model Productos
+
+@{
+    ViewData["Title"] = "Eliminar Producto";
+}
+
+<div class="container">
+    <div class="alert alert-danger" role="alert">
+        <h3>¿Estás seguro de que querés borrar esto?</h3>
+        <p>Esta acción no se puede deshacer.</p>
+    </div>
+
+    <div class="card border-danger mb-3" style="max-width: 20rem;">
+        <div class="card-header">Producto N° @Model.IdProducto</div>
+        <div class="card-body text-danger">
+            <h5 class="card-title">@Model.Descripcion</h5>
+            <p class="card-text">Precio: $ @Model.Precio</p>
+        </div>
+    </div>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="IdProducto" />
+        
+        <button type="submit" class="btn btn-danger">Sí, Borrar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

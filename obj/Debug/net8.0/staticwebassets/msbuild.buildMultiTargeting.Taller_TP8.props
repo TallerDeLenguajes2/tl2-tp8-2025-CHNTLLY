@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\Taller_TP8.props" />
+</Project>
